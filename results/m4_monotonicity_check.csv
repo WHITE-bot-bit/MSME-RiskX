@@ -1,0 +1,11 @@
+Feature,Constraint,PD at Low,PD at High,Direction Correct
+ Current Ratio,-1,0.00028890104,0.00026392515,True
+ Quick Ratio,-1,0.0006442662,0.00026392515,True
+ Debt ratio %,1,0.00026392515,0.00028147158,True
+ Total debt/Total net worth,1,0.00026392515,0.00038580422,True
+ Working Capital to Total Assets,-1,0.00026392515,0.00026392515,True
+ Cash/Total Assets,-1,0.0002994133,0.00026392515,True
+ Interest Coverage Ratio (Interest expense to EBIT),-1,0.00026392515,0.00026392515,True
+ Net Income to Total Assets,-1,0.00030450296,0.00026392515,True
+ Liability to Equity,1,0.00026392515,0.0002823755,True
+ Equity to Liability,-1,0.00027640763,0.00026392515,True

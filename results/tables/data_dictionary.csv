@@ -1,0 +1,97 @@
+Feature,Data_Type,Missing_Values,Unique_Values,Minimum,Maximum,Mean,Role
+Bankrupt?,int64,0,2,0.0,1.0,0.03226279513125092,Target
+ ROA(C) before interest and depreciation before interest,float64,0,3333,0.0,1.0,0.5051796332417815,Feature
+ ROA(A) before interest and % after tax,float64,0,3151,0.0,1.0,0.5586249158750463,Feature
+ ROA(B) before interest and depreciation after tax,float64,0,3160,0.0,1.0,0.5535887093516657,Feature
+ Operating Gross Margin,float64,0,3781,0.0,1.0,0.6079480383703836,Feature
+ Realized Sales Gross Margin,float64,0,3788,0.0,1.0,0.6079294691769791,Feature
+ Operating Profit Rate,float64,0,3376,0.0,1.0,0.9987551277900442,Feature
+ Pre-tax net Interest Rate,float64,0,3789,0.0,1.0,0.7971897524712905,Feature
+ After-tax net Interest Rate,float64,0,3604,0.0,1.0,0.8090835935135348,Feature
+ Non-industry income and expenditure/revenue,float64,0,2551,0.0,1.0,0.303622923649734,Feature
+ Continuous interest rate (after tax),float64,0,3617,0.0,1.0,0.7813814325261418,Feature
+ Operating Expense Rate,float64,0,2966,0.0,9990000000.0,1995347312.8028853,Feature
+ Research and development expense rate,float64,0,1536,0.0,9980000000.0,1950427306.0568295,Feature
+ Cash flow rate,float64,0,5557,0.0,1.0,0.4674311857796612,Feature
+ Interest-bearing debt interest rate,float64,0,1080,0.0,990000000.0,16448012.905942537,Feature
+ Tax rate (A),float64,0,2488,0.0,1.0,0.11500074794142427,Feature
+ Net Value Per Share (B),float64,0,2278,0.0,1.0,0.19066057949747392,Feature
+ Net Value Per Share (A),float64,0,2285,0.0,1.0,0.19063317896774643,Feature
+ Net Value Per Share (C),float64,0,2284,0.0,1.0,0.1906723702531618,Feature
+ Persistent EPS in the Last Four Seasons,float64,0,1358,0.0,1.0,0.22881285256452782,Feature
+ Cash Flow Per Share,float64,0,1545,0.0,1.0,0.32348191216983224,Feature
+ Revenue Per Share (Yuan ¥),float64,0,3807,0.0,3020000000.0,1328640.6020960682,Feature
+ Operating Profit Per Share (Yuan ¥),float64,0,1236,0.0,1.0,0.10909073887546925,Feature
+ Per Share Net profit before tax (Yuan ¥),float64,0,1522,0.0,1.0,0.18436057764203345,Feature
+ Realized Sales Gross Profit Growth Rate,float64,0,5583,0.0,1.0,0.02240785447416587,Feature
+ Operating Profit Growth Rate,float64,0,6249,0.0,1.0,0.8479799951688084,Feature
+ After-tax Net Profit Growth Rate,float64,0,6246,0.0,1.0,0.6891461185681318,Feature
+ Regular Net Profit Growth Rate,float64,0,6253,0.0,1.0,0.6891500117795616,Feature
+ Continuous Net Profit Growth Rate,float64,0,6270,0.0,1.0,0.21763901299696697,Feature
+ Total Asset Growth Rate,float64,0,1751,0.0,9990000000.0,5508096595.248749,Feature
+ Net Value Growth Rate,float64,0,4502,0.0,9330000000.0,1566212.055241067,Feature
+ Total Asset Return Growth Rate Ratio,float64,0,2903,0.0,1.0,0.2642475118758414,Feature
+ Cash Reinvestment %,float64,0,3599,0.0,1.0,0.37967667232266245,Feature
+ Current Ratio,float64,0,6132,0.0,2750000000.0,403284.954244977,Feature
+ Quick Ratio,float64,0,6094,0.0,9230000000.0,8376594.819684891,Feature
+ Interest Expense Ratio,float64,0,3794,0.0,1.0,0.6309910117124214,Feature
+ Total debt/Total net worth,float64,0,5518,0.0,9940000000.0,4416336.714259365,Feature
+ Debt ratio %,float64,0,4208,0.0,1.0,0.11317708497306007,Feature
+ Net worth/Assets,float64,0,4208,0.0,1.0,0.8868229150269401,Feature
+ Long-term fund suitability ratio (A),float64,0,6523,0.0,1.0,0.00878273381503679,Feature
+ Borrowing dependency,float64,0,4338,0.0,1.0,0.37465429459872324,Feature
+ Contingent liabilities/Net worth,float64,0,1855,0.0,1.0,0.0059682772664790325,Feature
+ Operating profit/Paid-in capital,float64,0,4423,0.0,1.0,0.10897668140338518,Feature
+ Net profit before tax/Paid-in capital,float64,0,4785,0.0,1.0,0.18271502907673604,Feature
+ Inventory and accounts receivable/Net value,float64,0,5289,0.0,1.0,0.40245933052066923,Feature
+ Total Asset Turnover,float64,0,381,0.0,1.0,0.14160561602172958,Feature
+ Accounts Receivable Turnover,float64,0,1593,0.0,9740000000.0,12789705.237553563,Feature
+ Average Collection Days,float64,0,5451,0.0,9730000000.0,9826220.861191595,Feature
+ Inventory Turnover Rate (times),float64,0,2397,0.0,9990000000.0,2149106056.607619,Feature
+ Fixed Assets Turnover Frequency,float64,0,2451,0.0,9990000000.0,1008595981.8175156,Feature
+ Net Worth Turnover Rate (times),float64,0,741,0.0,1.0,0.038595054614951586,Feature
+ Revenue per person,float64,0,5667,0.0,8810000000.0,2325854.266358276,Feature
+ Operating profit per person,float64,0,3023,0.0,1.0,0.40067101508133507,Feature
+ Allocation rate per person,float64,0,6768,0.0,9570000000.0,11255785.321742088,Feature
+ Working Capital to Total Assets,float64,0,6819,0.0,1.0,0.814125170261333,Feature
+ Quick Assets/Total Assets,float64,0,6819,0.0,1.0,0.4001318123650569,Feature
+ Current Assets/Total Assets,float64,0,6819,0.0,1.0,0.5222734467680338,Feature
+ Cash/Total Assets,float64,0,6819,0.0,1.0,0.12409456048965214,Feature
+ Quick Assets/Current Liability,float64,0,6819,0.0,8820000000.0,3592902.1968296515,Feature
+ Cash/Current Liability,float64,0,6816,0.0,9650000000.0,37159994.147133335,Feature
+ Current Liability to Assets,float64,0,6819,0.0,1.0,0.0906727945676238,Feature
+ Operating Funds to Liability,float64,0,6819,0.0,1.0,0.35382800412158655,Feature
+ Inventory/Working Capital,float64,0,6593,0.0,1.0,0.27739510610233165,Feature
+ Inventory/Current Liability,float64,0,6590,0.0,9910000000.0,55806804.52577958,Feature
+ Current Liabilities/Liability,float64,0,6627,0.0,1.0,0.7615988775853332,Feature
+ Working Capital/Equity,float64,0,6819,0.0,1.0,0.7358165257322183,Feature
+ Current Liabilities/Equity,float64,0,6819,0.0,1.0,0.33140980061698827,Feature
+ Long-term Liability to Current Assets,float64,0,4249,0.0,9540000000.0,54160038.13589435,Feature
+ Retained Earnings to Total Assets,float64,0,6819,0.0,1.0,0.9347327541270043,Feature
+ Total income/Total expense,float64,0,6819,0.0,1.0,0.002548945567386416,Feature
+ Total expense/Assets,float64,0,6819,0.0,1.0,0.02918409925586063,Feature
+ Current Asset Turnover Rate,float64,0,6261,0.0,10000000000.0,1195855763.3089354,Feature
+ Quick Asset Turnover Rate,float64,0,5377,0.0,10000000000.0,2163735272.034426,Feature
+ Working capitcal Turnover Rate,float64,0,6819,0.0,1.0,0.5940062655659162,Feature
+ Cash Turnover Rate,float64,0,4023,0.0,10000000000.0,2471976967.444318,Feature
+ Cash Flow to Sales,float64,0,6819,0.0,1.0,0.6715307810992098,Feature
+ Fixed Assets to Assets,float64,0,6814,0.0,8320000000.0,1220120.5015895537,Feature
+ Current Liability to Liability,float64,0,6627,0.0,1.0,0.7615988775853332,Feature
+ Current Liability to Equity,float64,0,6819,0.0,1.0,0.33140980061698827,Feature
+ Equity to Long-term Liability,float64,0,4251,0.0,1.0,0.11564465149636942,Feature
+ Cash Flow to Total Assets,float64,0,6819,0.0,1.0,0.6497305901792364,Feature
+ Cash Flow to Liability,float64,0,6819,0.0,1.0,0.4618492532922571,Feature
+ CFO to Assets,float64,0,6819,0.0,1.0,0.5934150861096208,Feature
+ Cash Flow to Equity,float64,0,6819,0.0,1.0,0.3155823898995751,Feature
+ Current Liability to Current Assets,float64,0,6819,0.0,1.0,0.031506365747440736,Feature
+ Liability-Assets Flag,int64,0,2,0.0,1.0,0.001173192550227306,Feature
+ Net Income to Total Assets,float64,0,6819,0.0,1.0,0.8077602200365486,Feature
+ Total assets to GNP price,float64,0,6818,0.0,9820000000.0,18629417.81183602,Feature
+ No-credit Interval,float64,0,6819,0.0,1.0,0.623914574767534,Feature
+ Gross Profit to Sales,float64,0,6816,0.0,1.0,0.607946340270717,Feature
+ Net Income to Stockholder's Equity,float64,0,6819,0.0,1.0,0.8404020646301005,Feature
+ Liability to Equity,float64,0,6819,0.0,1.0,0.2803651538333931,Feature
+ Degree of Financial Leverage (DFL),float64,0,6240,0.0,1.0,0.027541119421203627,Feature
+ Interest Coverage Ratio (Interest expense to EBIT),float64,0,6240,0.0,1.0,0.5653579335465574,Feature
+ Net Income Flag,int64,0,1,1.0,1.0,1.0,Feature
+ Equity to Liability,float64,0,6819,0.0,1.0,0.047578356529497656,Feature
