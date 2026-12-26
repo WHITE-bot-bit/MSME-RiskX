@@ -1,0 +1,14 @@
+
+fastapi
+uvicorn[standard]
+sqlalchemy
+psycopg[binary]
+python-dotenv
+python-jose[cryptography]
+bcrypt
+python-multipart
+numpy==2.4.6
+pandas==3.0.6
+joblib==1.6.0
+scikit-learn==1.9.1
+xgboost==3.4.1
