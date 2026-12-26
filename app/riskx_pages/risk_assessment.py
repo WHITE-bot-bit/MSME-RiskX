@@ -24,21 +24,14 @@ from utils.helpers import (
 # --------------------------------------------------
 
 def predict_using_api(X):
-    """Send authenticated prediction data to the deployed FastAPI backend."""
+    """Send prediction data to the deployed FastAPI backend."""
 
     api_base_url = st.session_state.get(
         "riskx_api_base_url",
         "https://msme-riskx-api.onrender.com",
     )
 
-    token = st.session_state.get("riskx_token")
-
-    if not token:
-        raise RuntimeError(
-            "Authentication token missing. Please log in again."
-        )
-
-    api_url = f"{api_base_url}/predict"
+    api_url = f"{api_base_url.rstrip('/')}/predict"
 
     records = X.astype(float).to_dict(orient="records")
     payload = json.dumps({"records": records}).encode("utf-8")
@@ -48,7 +41,6 @@ def predict_using_api(X):
         data=payload,
         headers={
             "Content-Type": "application/json",
-            "Authorization": f"Bearer {token}",
         },
         method="POST",
     )
@@ -74,11 +66,6 @@ def predict_using_api(X):
 
     except urllib.error.HTTPError as error:
         detail = error.read().decode("utf-8")
-
-        if error.code == 401:
-            raise RuntimeError(
-                "Your session has expired. Please log out and log in again."
-            ) from error
 
         raise RuntimeError(
             f"API error ({error.code}): {detail}"
