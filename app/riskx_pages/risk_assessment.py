@@ -38,7 +38,7 @@ def predict_using_api(X):
             "Authentication token missing. Please log in again."
         )
 
-    api_url = f"{api_base_url.rstrip('/')}/predict"
+    api_url = f"{api_base_url}/predict"
 
     records = X.astype(float).to_dict(orient="records")
     payload = json.dumps({"records": records}).encode("utf-8")
