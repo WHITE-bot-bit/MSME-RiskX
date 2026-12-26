@@ -19,20 +19,36 @@ from utils.helpers import (
 )
 
 
-API_URL = "http://127.0.0.1:8000/predict"
-
+# --------------------------------------------------
+# API prediction
+# --------------------------------------------------
 
 def predict_using_api(X):
-    """Send prediction data to FastAPI without requiring authentication."""
+    """Send authenticated prediction data to the deployed FastAPI backend."""
+
+    api_base_url = st.session_state.get(
+        "riskx_api_base_url",
+        "https://msme-riskx-api.onrender.com",
+    )
+
+    token = st.session_state.get("riskx_token")
+
+    if not token:
+        raise RuntimeError(
+            "Authentication token missing. Please log in again."
+        )
+
+    api_url = f"{api_base_url.rstrip('/')}/predict"
 
     records = X.astype(float).to_dict(orient="records")
     payload = json.dumps({"records": records}).encode("utf-8")
 
     request = urllib.request.Request(
-        API_URL,
+        api_url,
         data=payload,
         headers={
             "Content-Type": "application/json",
+            "Authorization": f"Bearer {token}",
         },
         method="POST",
     )
@@ -58,16 +74,26 @@ def predict_using_api(X):
 
     except urllib.error.HTTPError as error:
         detail = error.read().decode("utf-8")
+
+        if error.code == 401:
+            raise RuntimeError(
+                "Your session has expired. Please log out and log in again."
+            ) from error
+
         raise RuntimeError(
             f"API error ({error.code}): {detail}"
         ) from error
 
     except urllib.error.URLError as error:
         raise RuntimeError(
-            "Cannot connect to FastAPI. Make sure the backend "
-            "is running on port 8000."
+            "Cannot connect to the deployed FastAPI backend. "
+            "Please check whether the Render service is live."
         ) from error
 
+
+# --------------------------------------------------
+# Risk Assessment page
+# --------------------------------------------------
 
 def render_page(model, expected_features, results):
 

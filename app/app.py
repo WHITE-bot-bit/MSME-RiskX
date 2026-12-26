@@ -25,6 +25,9 @@ from riskx_pages.about_model import render_page as render_about_model
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MODEL_PATH = PROJECT_ROOT / "models" / "m3_calibrated_isotonic.pkl"
 
+# Deployed FastAPI backend on Render
+API_BASE_URL = "https://msme-riskx-api.onrender.com"
+
 st.set_page_config(
     page_title="AI MSME Credit Risk Assistant",
     page_icon="📊",
@@ -44,6 +47,9 @@ if "riskx_results" not in st.session_state:
 
 if "riskx_input_data" not in st.session_state:
     st.session_state["riskx_input_data"] = None
+
+# Make the deployed API URL available to application pages
+st.session_state["riskx_api_base_url"] = API_BASE_URL
 
 
 # --------------------------------------------------
