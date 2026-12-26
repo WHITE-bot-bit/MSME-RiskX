@@ -2,6 +2,9 @@
 """MSME-RiskX Streamlit application."""
 
 from pathlib import Path
+import json
+import urllib.request
+import urllib.error
 
 import joblib
 import streamlit as st
@@ -25,7 +28,6 @@ from riskx_pages.about_model import render_page as render_about_model
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 MODEL_PATH = PROJECT_ROOT / "models" / "m3_calibrated_isotonic.pkl"
 
-# Deployed FastAPI backend on Render
 API_BASE_URL = "https://msme-riskx-api.onrender.com"
 
 st.set_page_config(
@@ -36,6 +38,160 @@ st.set_page_config(
 )
 
 apply_theme()
+
+st.session_state["riskx_api_base_url"] = API_BASE_URL
+
+
+# --------------------------------------------------
+# API helper
+# --------------------------------------------------
+
+def api_request(endpoint, payload):
+    url = f"{API_BASE_URL.rstrip('/')}/{endpoint.lstrip('/')}"
+
+    request = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+
+    try:
+        with urllib.request.urlopen(request, timeout=60) as response:
+            return json.loads(response.read().decode("utf-8"))
+
+    except urllib.error.HTTPError as error:
+        try:
+            details = error.read().decode("utf-8")
+        except Exception:
+            details = str(error)
+        raise RuntimeError(details) from error
+
+    except urllib.error.URLError as error:
+        raise RuntimeError(
+            f"Cannot connect to the backend: {error.reason}"
+        ) from error
+
+
+# --------------------------------------------------
+# Authentication
+# --------------------------------------------------
+
+def render_authentication():
+
+    st.markdown(
+        """
+        <div style="text-align:center; padding:35px 0 15px 0;">
+            <h1 style="color:#4B91FF;">◇ MSME-RiskX</h1>
+            <p style="color:#9CA3AF;">
+                AI-POWERED CREDIT RISK INTELLIGENCE
+            </p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    _, center, _ = st.columns([1, 1.5, 1])
+
+    with center:
+        st.markdown("## Welcome")
+        st.caption("Sign in to access your credit risk workspace.")
+
+        login_tab, register_tab = st.tabs(["Login", "Register"])
+
+        with login_tab:
+            with st.form("login_form"):
+                email = st.text_input("Email address")
+                password = st.text_input(
+                    "Password",
+                    type="password",
+                )
+
+                submitted = st.form_submit_button(
+                    "Login",
+                    use_container_width=True,
+                )
+
+                if submitted:
+                    if not email.strip() or not password:
+                        st.error("Enter your email and password.")
+                    else:
+                        try:
+                            result = api_request(
+                                "/login",
+                                {
+                                    "email": email.strip(),
+                                    "password": password,
+                                },
+                            )
+
+                            st.session_state["riskx_token"] = (
+                                result["access_token"]
+                            )
+
+                            st.session_state["riskx_user"] = (
+                                result["user"]
+                            )
+
+                            st.session_state["riskx_results"] = None
+                            st.session_state["riskx_input_data"] = None
+
+                            st.rerun()
+
+                        except Exception as error:
+                            st.error(f"Login failed: {error}")
+
+        with register_tab:
+            with st.form("register_form"):
+                username = st.text_input("Username")
+                email = st.text_input(
+                    "Email address",
+                    key="register_email",
+                )
+                password = st.text_input(
+                    "Password",
+                    type="password",
+                    key="register_password",
+                )
+
+                confirm_password = st.text_input(
+                    "Confirm password",
+                    type="password",
+                )
+
+                submitted = st.form_submit_button(
+                    "Create account",
+                    use_container_width=True,
+                )
+
+                if submitted:
+                    if not username.strip() or not email.strip():
+                        st.error("Complete all required fields.")
+
+                    elif not password:
+                        st.error("Enter a password.")
+
+                    elif password != confirm_password:
+                        st.error("Passwords do not match.")
+
+                    else:
+                        try:
+                            api_request(
+                                "/register",
+                                {
+                                    "username": username.strip(),
+                                    "email": email.strip(),
+                                    "password": password,
+                                },
+                            )
+
+                            st.success(
+                                "Account created successfully. "
+                                "Please log in."
+                            )
+
+                        except Exception as error:
+                            st.error(f"Registration failed: {error}")
 
 
 # --------------------------------------------------
@@ -48,8 +204,45 @@ if "riskx_results" not in st.session_state:
 if "riskx_input_data" not in st.session_state:
     st.session_state["riskx_input_data"] = None
 
-# Make the deployed API URL available to application pages
-st.session_state["riskx_api_base_url"] = API_BASE_URL
+
+# --------------------------------------------------
+# Authentication gate
+# --------------------------------------------------
+
+if not st.session_state.get("riskx_user") or not st.session_state.get(
+    "riskx_token"
+):
+    render_authentication()
+    st.stop()
+
+
+# --------------------------------------------------
+# Sidebar account controls
+# --------------------------------------------------
+
+with st.sidebar:
+    st.markdown("### Account")
+
+    user = st.session_state["riskx_user"]
+
+    st.write(f"**{user.get('username', 'User')}**")
+    st.caption(user.get("email", ""))
+
+    if user.get("role") == "admin":
+        st.caption("Administrator")
+
+    if st.button("Logout", use_container_width=True):
+        for key in (
+            "riskx_user",
+            "riskx_token",
+            "riskx_results",
+            "riskx_input_data",
+        ):
+            st.session_state.pop(key, None)
+
+        st.rerun()
+
+    st.divider()
 
 
 # --------------------------------------------------
